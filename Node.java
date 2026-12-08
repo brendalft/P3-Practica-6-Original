@@ -1,27 +1,13 @@
 package es.ua.dlsi.prog3.p6.graph;
 
-/**
- * String node 
- * @author drizo
- */
 public class Node extends GraphObject {
-	/**
-	 * Constructor from label. 
-	 * Package visibility because only Graph must be able to create it.
-	 * @param id Unique identifier of the node
-	 * @param label Content for the label
-	 */
 	Node(int id, String label) {
 		super(id, label);
 	}
-	/**
-	 * Copy constructor. Public visibility because algorithms may use it
-	 * @param node Node to be copied
-	 */	
 	public Node(Node node) {
 		super(node);
 	}
-	
+
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
@@ -35,7 +21,7 @@ public class Node extends GraphObject {
 			if (other.label != null)
 				return false;
 		} else if (!label.equals(other.label))
-			return false;		
+			return false;
 		if (uniqueID != other.uniqueID)
 			return false;
 		return true;
@@ -43,8 +29,7 @@ public class Node extends GraphObject {
 
 	@Override
 	public String toString() {
-		return "node " + (label != null ? label : "") + "), ID = " + this.uniqueID; 
+		return "node " + (label != null ? label : "") + "), ID = " + this.uniqueID;
 	}
-	
-	
+
 }

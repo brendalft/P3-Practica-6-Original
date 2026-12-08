@@ -10,9 +10,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
-/**
- * Just findDependantClasses has been included. The other methods have to be done by students. 
- */
 public class ClassAnalyzer implements IClassAnalyzer {
     @Override
     public Set<Class<?>> findDependantClasses(Class<?> c) {

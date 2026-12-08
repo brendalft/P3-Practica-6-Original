@@ -13,120 +13,60 @@ import es.ua.dlsi.prog3.p6.graph.Node;
 import es.ua.dlsi.prog3.p6.graph.NodeNotFoundException;
 
 public class Network {
-	/**
-	 * Devices map with latencies between devices
-	 */
 	private Graph<Device, Double> graph;
-	
-	/**
-	 * Graph node corresponding to each device
-	 */
+
 	private Map<Device, Node<Device>> deviceNodes;
 
-	/**
-	 * Default constructor
-	 */
 	public Network() {
 		this.graph = new Graph<>();
 		this.deviceNodes = new HashMap<>();
 	}
-	
-	/**
-	 * It adds a device to the network
-	 * @param device
-	 */
+
 	public void addDevice(Device device) {
 		Node<Device> node = this.graph.addNode(device);
 		this.deviceNodes.put(device, node);
 	}
-	
-	/**
-	 * Internal method to retrieve the node associated to the device 
-	 * @param device Network device
-	 * @return Node associated to the device. Always not null
-	 */
+
 	private Node<Device> getNode(Device device) {
 		Node<Device> result = deviceNodes.get(device);
 		if (result == null) {
-			// this message should never be thrown as we use this method internally and all devices are added to the deviceNodes map
-			throw new RuntimeException("Cannot find device " + device); 
+			throw new RuntimeException("Cannot find device " + device);
 		}
 		return result;
 	}
-	
-	/**
-	 * Adds a latency measurement to the network
-	 * @param fromDevice Source device
-	 * @param toDevice Target device
-	 * @param milliseconds Latency measured in milliseconds
-	 */
+
 	public void addLatency(Device fromDevice, Device toDevice, Double milliseconds) {
 		Node<Device> fromNode = getNode(fromDevice);
 		Node<Device> toNode = getNode(toDevice);
-		
+
 		try {
 			this.graph.addEdge(fromNode, milliseconds, toNode);
 		} catch (NodeNotFoundException e) {
-			throw new RuntimeException(e); // this should never happen
+			throw new RuntimeException(e);
 		}
 	}
-	
-	/**
-	 * It prints the network using a GraphViz DOT format
-	 * @param file Output file
-	 * @throws FileNotFoundException If the file cannot be written
-	 */
+
 	public void printNetwork(File file) throws FileNotFoundException {
 		Algorithms.exportDot(file, graph);
 	}
 
-	/**
-	 * Inner class
-	 */
 	public static class Latency implements Comparable<Latency> {
-		/**
-		 * From device
-		 */
 		private Device source;
-		/**
-		 * To device
-		 */
 		private Device target;
-		/**
-		 * Time to reach the target device from the source device
-		 */
 		private double time;
 
-		/**
-		 * Constructor
-		 * @param source From device
-		 * @param target To Device
-		 * @param time Latency
-		 */
 		public Latency(Device source, Device target, double time) {
 			this.source = source;
 			this.target = target;
 			this.time = time;
 		}
 
-		/**
-		 * Getter
-		 * @return Source
-		 */
 		public Device getSource() {
 			return source;
 		}
-		/**
-		 * Getter
-		 * @return Target
-		 */
 		public Device getTarget() {
 			return target;
 		}
-		/**
-		 * Getter
-		 * @return Time
-		 */
 		public double getTime() {
 			return time;
 		}
@@ -165,10 +105,6 @@ public class Network {
 		}
 	}
 
-	/**
-	 * It computes the best latencies between all given devices and prints it to the console
-	 * @param devices to be printed latencies sorted
-	 */
 	public SortedSet<Latency> computeLatencyMap(List<Device> devices) {
 		ICostOperators<Double> costOperators = new ICostOperators<Double>() {
 			@Override
@@ -202,10 +138,6 @@ public class Network {
 		return result;
 	}
 
-	/**
-	 * It computes the best latencies between all given devices and prints it to the console
-	 * @param devices to be printed
-	 */
 	public void printLatencyMap(List<Device> devices) {
 		Set<Latency> latencies = computeLatencyMap(devices);
 		System.out.println("From device\tTo device\tLatency");
@@ -215,11 +147,6 @@ public class Network {
 		}
 	}
 
-	
-	/**
-	 * Example code
-	 * @param args Not used
-	 */
 	public static final void main(String [] args) {
 		Network network = new Network();
 		Computer c1 = new Computer("Computer #1", "192.168.1.2");
@@ -234,9 +161,9 @@ public class Network {
 		network.addLatency(c2, r, 12.1);
 		network.addLatency(c1, c2, 44.2);
 		network.addLatency(c2, c1, 42.9);
-		
+
 		List<Computer> computers = Arrays.asList(c1, c2);
 		network.printLatencyMap(computers);
-		
+
 	}
 }
